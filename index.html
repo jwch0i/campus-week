@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F5F2">
+  <meta name="description" content="하루에 하나의 선택. 학업, 체력, 행복의 균형을 지키며 일주일을 살아남는 게임.">
+  <title>대학생으로 일주일 살아남기</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f5f5f2;
+      --paper: #fff;
+      --ink: #202124;
+      --muted: #5d6470;
+      --line: #e8e9e6;
+      --accent: #2563eb;
+      --accent-soft: #eff4ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      font-synthesis: none;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 280px; font-size: 16px; line-height: 1.6; }
+    button { font: inherit; }
+    button, h1, h2, p { overflow-wrap: anywhere; }
+    button { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+
+    .page {
+      width: min(100% - 40px, 520px);
+      margin-inline: auto;
+      padding-block: clamp(28px, 8vh, 72px) 28px;
+    }
+
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 2px 20px;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+
+    .wordmark::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .masthead-note { color: var(--muted); font-size: 12px; }
+
+    .game {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 4px 20px #20212403;
+    }
+
+    .eyebrow {
+      margin: 0 0 19px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-weight: 750;
+      word-break: keep-all;
+      letter-spacing: -.055em;
+      line-height: 1.35;
+    }
+
+    h1 { font-size: clamp(30px, 7.8vw, 38px); }
+    h2 { font-size: clamp(25px, 6.5vw, 30px); }
+    h1:focus, h2:focus { outline: none; }
+    .intro { margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; word-break: keep-all; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 28px 0;
+      padding: 22px 0;
+      border-block: 1px solid var(--line);
+    }
+
+    .stat { min-width: 0; padding-inline: 18px 8px; }
+    .stat:first-child { padding-left: 0; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat dt { color: var(--muted); font-size: 13px; }
+    .stat dd { margin: 6px 0 0; font-size: 32px; font-weight: 650; line-height: 1.2; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .effect { display: block; margin-top: 10px; color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.5; letter-spacing: -.03em; }
+    .effect strong { color: var(--ink); font-weight: 650; white-space: nowrap; }
+    .effect.positive strong { color: #245bd3; }
+    .zero { color: #b34230; }
+
+    .rules { display: grid; gap: 12px; margin: 0 0 28px; padding: 0; list-style: none; }
+    .rules li { display: flex; align-items: baseline; gap: 12px; color: var(--muted); font-size: 16px; line-height: 1.65; word-break: keep-all; }
+    .rule-number { flex: 0 0 auto; color: #7b818b; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .rules strong { color: var(--ink); font-weight: 600; }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      min-height: 54px;
+      padding: 15px 18px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-size: 16px;
+      line-height: 1.55;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    button:disabled { cursor: default; }
+    .primary { background: var(--accent); color: white; font-weight: 600; }
+    .primary:hover { background: #1d54cf; }
+    .arrow { flex-shrink: 0; font-size: 20px; font-weight: 400; line-height: 1; }
+    .choices { display: grid; gap: 10px; margin-top: 24px; }
+    .choice { justify-content: flex-start; min-height: 64px; background: white; color: var(--ink); border-color: #dfe2e7; }
+    .choice:hover { border-color: var(--accent); background: #f7f9ff; }
+    .choice-key { display: grid; flex: 0 0 26px; width: 26px; height: 26px; place-items: center; border-radius: 6px; background: #f0f1f3; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .choice-text { word-break: keep-all; }
+
+    .dayline { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .dayname { color: var(--accent); font-size: 13px; font-weight: 700; }
+    .daycount { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 28px; }
+    .week span { height: 3px; border-radius: 2px; background: #e9ebef; }
+    .week .past { background: #a7b8db; }
+    .week .today { background: var(--accent); }
+    .section-label { margin: 0 0 12px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .hint { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; word-break: keep-all; }
+    .selection { margin-top: 24px; padding: 18px; border-radius: 11px; background: #f6f7f8; }
+    .selection .section-label { margin-bottom: 7px; }
+    .selected-text { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.6; word-break: keep-all; }
+    .outcome .stats { margin-top: 22px; margin-bottom: 20px; }
+    .limit-note { margin: -5px 0 22px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .ending-label { display: inline-block; margin: 0 0 15px; padding: 5px 9px; border-radius: 5px; background: var(--accent-soft); color: #245bd3; font-size: 11px; font-weight: 650; }
+    .footer { margin: 20px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+    .notice { margin: 16px 0 0; padding: 13px 15px; border: 1px solid #e6d6af; border-radius: 10px; color: #72551e; background: #fffaf0; font-size: 13px; line-height: 1.7; word-break: keep-all; }
+    noscript p { margin: 24px 0; font-size: 16px; line-height: 1.75; }
+
+    @media (max-width: 440px) {
+      .game { padding: 26px 22px; border-radius: 17px; }
+      .masthead-note { font-size: 11px; }
+      .stat { padding-left: 13px; }
+      .stat dd { font-size: 30px; }
+    }
+
+    @media (prefers-contrast: more) {
+      :root { --muted: #3d434b; --line: #92979e; }
+      .choice { border-color: #666; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <span class="wordmark">CAMPUS WEEK</span>
+      <span class="masthead-note">일주일의 균형</span>
+    </header>
+    <main id="app" class="game" aria-labelledby="screen-title">
+      <noscript><h1 id="screen-title">대학생으로<br>일주일 살아남기</h1><p>게임을 하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+    </main>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <footer class="footer" id="save-status">진행 상황은 자동으로 저장돼요.</footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Keep the supplied CSV intact. No network or external file is needed.
+      const CSV = `요일,사건,선택A,학업A,체력A,행복A,선택B,학업B,체력B,행복B
+월요일,1교시와 늦잠,수업에 간다,15,-10,-5,늦잠을 잔다,-10,15,5
+화요일,팀플 초안과 친구 약속,팀플 초안을 쓴다,15,-10,-5,친구를 만난다,-10,-5,15
+수요일,동아리와 도서관,동아리에 간다,-5,-10,20,도서관에 간다,15,-5,-10
+목요일,마감과 수면,밤새 마무리한다,20,-25,-10,잠을 충분히 잔다,-10,20,5
+금요일,나들이와 예습,나들이를 간다,-10,-5,20,다음 주 예습을 한다,15,-10,-5
+토요일,운동과 몰아 공부,가볍게 운동한다,0,20,10,몰아서 공부한다,20,-15,-5
+일요일,주간 계획과 드라마,다음 주를 계획한다,10,-5,5,드라마를 본다,-5,5,15`;
+
+      const DAYS = CSV.split("\n").slice(1).map((line) => {
+        const row = line.split(",");
+        return {
+          name: row[0],
+          event: row[1],
+          A: { text: row[2], effect: row.slice(3, 6).map(Number) },
+          B: { text: row[6], effect: row.slice(7, 10).map(Number) }
+        };
+      });
+      const STAT_NAMES = ["학업", "체력", "행복"];
+      const ENDINGS = {
+        recharge: { title: "재충전 필요", text: "잠깐 쉬어가도 괜찮아요. 충분히 충전하고 다시 시작해요." },
+        balanced: { title: "균형 달인", text: "세 가지 균형을 지키며 일주일을 완주했어요." },
+        survived: { title: "아슬아슬 생존", text: "일주일은 버텼어요. 다음 주에는 조금 더 균형 있게." }
+      };
+      const STORAGE_KEY = "campus-week.progress.v1";
+      const app = document.getElementById("app");
+      const notice = document.getElementById("notice");
+      const saveStatus = document.getElementById("save-status");
+      const clamp = (value) => Math.max(0, Math.min(100, value));
+      const initialState = () => ({ version: 1, phase: "start", day: 0, stats: [50, 50, 50], lastChoice: null, beforeStats: null, ending: null });
+      let storageAvailable = true;
+      let noticeText = "";
+      let renderVersion = 0;
+      let transitioning = false;
+
+      function getEnding(stats, day) {
+        if (stats.some((value) => value === 0)) return "recharge";
+        if (day !== 6) return null;
+        return stats.every((value) => value >= 40) ? "balanced" : "survived";
+      }
+
+      function validStats(values) {
+        return Array.isArray(values) && values.length === 3 && values.every((value) => Number.isInteger(value) && value >= 0 && value <= 100);
+      }
+
+      function isValidState(value) {
+        if (!value || value.version !== 1 || !Number.isInteger(value.day) || value.day < 0 || value.day > 6 || !validStats(value.stats)) return false;
+        if (!["start", "choice", "result", "ending"].includes(value.phase)) return false;
+        if (value.phase === "start") {
+          return value.day === 0 && value.stats.every((stat) => stat === 50) && value.lastChoice === null && value.beforeStats === null && value.ending === null;
+        }
+        if (value.phase === "choice") {
+          return value.stats.every((stat) => stat > 0) && value.lastChoice === null && value.beforeStats === null && value.ending === null;
+        }
+        if (!["A", "B"].includes(value.lastChoice) || !validStats(value.beforeStats) || value.beforeStats.some((stat) => stat === 0)) return false;
+        const effect = DAYS[value.day][value.lastChoice].effect;
+        if (!value.stats.every((stat, index) => stat === clamp(value.beforeStats[index] + effect[index]))) return false;
+        const expectedEnding = getEnding(value.stats, value.day);
+        return value.phase === "ending" ? expectedEnding !== null && value.ending === expectedEnding : expectedEnding === null && value.ending === null;
+      }
+
+      function storageFailure() {
+        storageAvailable = false;
+        noticeText = "이 브라우저에서는 진행을 저장할 수 없어요. 현재 창에서는 계속할 수 있지만, 새로고침하거나 창을 닫으면 진행이 사라질 수 있어요.";
+      }
+
+      function loadState() {
+        let saved;
+        try {
+          saved = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          storageFailure();
+          return initialState();
+        }
+        if (saved === null) return initialState();
+        try {
+          const restored = JSON.parse(saved);
+          if (!isValidState(restored)) throw new Error("Invalid saved progress");
+          return restored;
+        } catch {
+          noticeText = "저장된 진행을 읽지 못했어요. 새 게임으로 시작해 주세요.";
+          try { localStorage.removeItem(STORAGE_KEY); } catch { storageFailure(); }
+          return initialState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          storageAvailable = true;
+          noticeText = "";
+        } catch {
+          storageFailure();
+        }
+      }
+
+      function actionButton(action, text) {
+        return `<button type="button" class="primary" data-action="${action}" data-view="${renderVersion}"><span>${text}</span><span class="arrow" aria-hidden="true">→</span></button>`;
+      }
+
+      function dayHeader() {
+        return `<div class="dayline"><span class="dayname">${DAYS[state.day].name}</span><span class="daycount">${state.day + 1} / 7일</span></div>
+          <div class="week" aria-hidden="true">${DAYS.map((_, index) => `<span class="${index < state.day ? "past" : index === state.day ? "today" : ""}"></span>`).join("")}</div>`;
+      }
+
+      function statsMarkup(withEffects = false) {
+        const effects = withEffects ? DAYS[state.day][state.lastChoice].effect : null;
+        return `<dl class="stats" aria-label="현재 능력치">${STAT_NAMES.map((name, index) => {
+          const delta = effects ? effects[index] : 0;
+          const effectMarkup = withEffects ? `<span class="effect ${delta > 0 ? "positive" : ""}">선택 효과 <strong>${delta > 0 ? "+" : delta < 0 ? "−" : ""}${Math.abs(delta)}</strong></span>` : "";
+          return `<div class="stat"><dt>${name}</dt><dd class="${state.stats[index] === 0 ? "zero" : ""}">${state.stats[index]}${effectMarkup}</dd></div>`;
+        }).join("")}</dl>`;
+      }
+
+      function startMarkup() {
+        return `<p class="eyebrow">일곱 번의 선택, 나만의 균형</p>
+          <h1 id="screen-title" tabindex="-1">대학생으로<br>일주일 살아남기</h1>
+          <p class="intro">하루에 하나의 선택.<br>학업도, 체력도, 행복도 챙길 수 있을까요?</p>
+          ${statsMarkup()}
+          <ul class="rules">
+            <li><span class="rule-number" aria-hidden="true">01</span><span>월요일부터 일요일까지, 하루에 <strong>둘 중 하나</strong>를 골라요.</span></li>
+            <li><span class="rule-number" aria-hidden="true">02</span><span>능력치는 <strong>0~100</strong>. 하나라도 0이 되면 즉시 종료돼요.</span></li>
+            <li><span class="rule-number" aria-hidden="true">03</span><span>일요일까지 버티고 모두 <strong>40 이상</strong>이면 균형 달인!</span></li>
+          </ul>
+          ${actionButton("start", "월요일 시작하기")}`;
+      }
+
+      function choiceMarkup() {
+        const day = DAYS[state.day];
+        return `${dayHeader()}
+          <h2 id="screen-title" tabindex="-1">${day.event}</h2>
+          <p class="intro">오늘은 어떤 선택을 할까요?</p>
+          ${statsMarkup()}
+          <p class="section-label">오늘의 선택</p>
+          <div class="choices">${["A", "B"].map((option) => `<button type="button" class="choice" data-action="choose" data-option="${option}" data-view="${renderVersion}"><span class="choice-key" aria-hidden="true">${option}</span><span class="choice-text">${day[option].text}</span></button>`).join("")}</div>
+          <p class="hint">결과는 선택한 뒤에 알 수 있어요.</p>`;
+      }
+
+      function outcomeMarkup() {
+        const day = DAYS[state.day];
+        const choice = day[state.lastChoice];
+        const ending = state.phase === "ending" ? ENDINGS[state.ending] : null;
+        const wasClamped = choice.effect.some((delta, index) => state.beforeStats[index] + delta !== state.stats[index]);
+        return `<div class="outcome">${dayHeader()}
+          ${ending ? '<p class="ending-label">이번 주의 엔딩</p>' : ""}
+          <h2 id="screen-title" tabindex="-1">${ending ? ending.title : "오늘의 결과"}</h2>
+          <p class="intro">${ending ? ending.text : day.event}</p>
+          <div class="selection"><p class="section-label">${ending ? "마지막 선택" : "오늘의 선택"} · ${state.lastChoice}</p><p class="selected-text">${choice.text}</p></div>
+          ${statsMarkup(true)}
+          ${wasClamped ? '<p class="limit-note">범위를 벗어난 능력치는 0 또는 100으로 조정했어요.</p>' : ""}
+          ${actionButton(ending ? "restart" : "next", ending ? "다시 시작하기" : "다음 날")}
+          ${ending ? "" : '<p class="hint">결과를 확인했다면 다음 날로 넘어가세요.</p>'}</div>`;
+      }
+
+      // Rendering only presents the snapshot. It never applies an effect.
+      function render(moveFocus = true) {
+        renderVersion += 1;
+        app.innerHTML = state.phase === "start" ? startMarkup() : state.phase === "choice" ? choiceMarkup() : outcomeMarkup();
+        notice.textContent = noticeText;
+        notice.hidden = !noticeText;
+        saveStatus.textContent = storageAvailable ? "진행 상황은 자동으로 저장돼요." : "현재 창에서만 진행 중이에요.";
+        document.title = `${state.phase === "start" ? "대학생으로 일주일 살아남기" : state.phase === "ending" ? ENDINGS[state.ending].title : `${DAYS[state.day].name} · ${state.phase === "choice" ? "오늘의 선택" : "오늘의 결과"}`} | CAMPUS WEEK`;
+        if (moveFocus) document.getElementById("screen-title").focus({ preventScroll: false });
+      }
+
+      function commit(nextState) {
+        state = nextState;
+        saveState();
+        render();
+      }
+
+      app.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+        if (!button || !app.contains(button) || button.disabled || transitioning || event.detail > 1 || Number(button.dataset.view) !== renderVersion) return;
+        const action = button.dataset.action;
+        const option = button.dataset.option;
+        if ((action === "start" && state.phase !== "start") || (action === "choose" && (state.phase !== "choice" || !["A", "B"].includes(option))) || (action === "next" && state.phase !== "result") || (action === "restart" && state.phase !== "ending")) return;
+        if (!["start", "choose", "next", "restart"].includes(action)) return;
+
+        transitioning = true;
+        app.querySelectorAll("button").forEach((control) => { control.disabled = true; });
+        try {
+          if (action === "start") {
+            commit({ ...initialState(), phase: "choice" });
+          } else if (action === "choose") {
+            const stats = state.stats.map((value, index) => clamp(value + DAYS[state.day][option].effect[index]));
+            const ending = getEnding(stats, state.day);
+            commit({ ...state, phase: ending ? "ending" : "result", stats, lastChoice: option, beforeStats: [...state.stats], ending });
+          } else if (action === "next" && state.day < 6) {
+            commit({ ...state, phase: "choice", day: state.day + 1, lastChoice: null, beforeStats: null, ending: null });
+          } else if (action === "restart") {
+            commit(initialState());
+          }
+        } finally {
+          transitioning = false;
+        }
+      });
+
+      render(false);
+    })();
+  </script>
+</body>
+</html>
